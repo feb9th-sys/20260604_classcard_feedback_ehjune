@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김어준 - 오답 피드백</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f4f6f9;
+      color: #1a1a2e;
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    /* 헤더 */
+    .header {
+      background: #1a237e;
+      color: white;
+      padding: 32px 24px 24px;
+      text-align: center;
+    }
+    .header h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+    .header-meta { font-size: 0.85rem; opacity: 0.85; }
+    .header-meta span { margin: 0 10px; }
+
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 16px 0; }
+
+    /* 섹션 헤더 */
+    .section-header {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1rem; font-weight: 700; color: #1a237e;
+      margin: 32px 0 14px;
+    }
+    .sec-bar {
+      display: inline-block; width: 6px; height: 22px;
+      background: #1a237e; border-radius: 3px; flex-shrink: 0;
+    }
+
+    /* 문제 카드 */
+    .q-card {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .q-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #eef0f5;
+    }
+    .q-badge {
+      background: #e8eaf6;
+      color: #3949ab;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .q-title { font-weight: 700; font-size: 0.97rem; }
+    .q-body { padding: 18px 20px 14px; }
+
+    /* 지문 박스 */
+    .q-box {
+      background: #f8f9fc;
+      border: 1px solid #e3e6ef;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    /* 보기 */
+    .options { list-style: none; margin-bottom: 16px; }
+    .options li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 4px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid #f0f2f7;
+    }
+    .options li:last-child { border-bottom: none; }
+    .opt-num {
+      color: #5c6bc0;
+      font-weight: 700;
+      min-width: 20px;
+      flex-shrink: 0;
+    }
+
+    /* 개념 힌트 */
+    .hint-block {
+      background: #fffde7;
+      border: 1px solid #fff176;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: #333;
+    }
+    .hint-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #f57f17;
+      margin-bottom: 8px;
+    }
+    .hint-body { line-height: 1.8; }
+    .hint-body strong { color: #1a237e; }
+    .hint-body code {
+      background: #e8eaf6;
+      color: #3949ab;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.87em;
+    }
+
+    /* 토글 */
+    .toggle { margin-bottom: 8px; }
+    .toggle summary {
+      list-style: none;
+      cursor: pointer;
+      background: #f4f6f9;
+      border: 1px solid #e3e6ef;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #37474f;
+      user-select: none;
+    }
+    .toggle summary::-webkit-details-marker { display: none; }
+    .toggle[open] summary {
+      border-radius: 8px 8px 0 0;
+      border-bottom: none;
+      background: #eceff1;
+    }
+    .toggle-body {
+      background: #fafbfc;
+      border: 1px solid #e3e6ef;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .exp-item {
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f2f7;
+      line-height: 1.7;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-key { font-weight: 700; margin-right: 6px; color: #3949ab; }
+    .answer-label { font-size: 0.8rem; color: #888; }
+    .answer-val { font-weight: 700; font-size: 1.05rem; color: #1a237e; }
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>📝 김어준 — 오답 피드백</h1>
+  <div class="header-meta">
+    <span>📚 Chapter 12 동명사</span>
+    <span>📅 2026.06.04</span>
+  </div>
+</div>
+<div class="wrap">
+<div class="section-header"><span class="sec-bar"></span>📘 Chapter 12 TEST — 3번 모두 틀린 문제 · 1문항</div>
+<div class="q-card">
+  <div class="q-header"><span class="q-badge">Q.04</span><span class="q-title">다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?</span></div>
+  <div class="q-body">
+    <ul class="options">
+<li><span class="opt-num">①</span>His job is <u>teaching</u> math.</li>
+<li><span class="opt-num">②</span>The family is <u>having</u> dinner together.</li>
+<li><span class="opt-num">③</span>She loves <u>baking</u> cookies for her friends.</li>
+<li><span class="opt-num">④</span>Is your hobby <u>collecting</u> postcards?</li>
+<li><span class="opt-num">⑤</span>My teacher suggests <u>asking</u> more questions.</li>
+</ul>
+<div class="hint-block"><div class="hint-title">💡 개념 힌트</div><div class="hint-body">②는 현재진행시제에 쓰인 현재분사이고 나머지는 모두 동명사로 쓰였다. ①④ 주격보어 ③⑤ 목적어</div></div>
+<details class="toggle">
+  <summary>▶ 상세 해설</summary>
+  <div class="toggle-body"><p class="exp-item"><span class="exp-key">①</span>teaching — 동명사(주격보어) ✓ 동명사</p>
+<p class="exp-item"><span class="exp-key">②</span>having — 현재분사(현재진행형 be + -ing). 나머지와 쓰임이 다름 ✗</p>
+<p class="exp-item"><span class="exp-key">③</span>baking — 동명사(목적어) ✓ 동명사</p>
+<p class="exp-item"><span class="exp-key">④</span>collecting — 동명사(주격보어) ✓ 동명사</p>
+<p class="exp-item"><span class="exp-key">⑤</span>asking — 동명사(목적어) ✓ 동명사</p>
+</div>
+</details>
+<details class="toggle">
+  <summary>▶ 답 확인</summary>
+  <div class="toggle-body"><span class="answer-label">정답</span><br><span class="answer-val">②</span></div>
+</details>
+
+  </div>
+</div>
+
+</div>
+</body>
+</html>
